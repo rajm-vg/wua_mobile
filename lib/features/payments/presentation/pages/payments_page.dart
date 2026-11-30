@@ -102,6 +102,7 @@ class _PaymentsPageViewState extends State<_PaymentsPageView> {
       title: l10n.paymentHistory,
       subtitle: l10n.paymentSubtitle,
       showBackButton: true,
+      safeAreaBottom: false,
       scrollable: false,
       padding: EdgeInsets.zero,
       enableMaxConstraint: true,

@@ -41,6 +41,7 @@ class WuaScaffold extends StatelessWidget {
     this.hideAppBar = false,
     // Layout configuration
     this.useSafeArea = true,
+    this.safeAreaBottom = true,
     this.scrollable = false,
     this.scrollPhysics,
     this.padding,
@@ -126,6 +127,10 @@ class WuaScaffold extends StatelessWidget {
   // ─── Layout Options ───────────────────────────────────────────
   /// Wrap body in [SafeArea]. Default is true.
   final bool useSafeArea;
+
+  /// Whether [SafeArea] applies bottom inset. Set to `false` on root nav bar
+  /// screens so scrollable content extends behind the floating bottom bar.
+  final bool safeAreaBottom;
 
   /// Automatically wrap content in a scroll view. Default is false.
   final bool scrollable;
@@ -273,7 +278,7 @@ class WuaScaffold extends StatelessWidget {
 
     // 7. SafeArea wrapping
     if (useSafeArea) {
-      content = SafeArea(child: content);
+      content = SafeArea(bottom: safeAreaBottom, child: content);
     }
 
     // 8. Loading overlay

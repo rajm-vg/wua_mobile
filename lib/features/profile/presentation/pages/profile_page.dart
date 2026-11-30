@@ -174,6 +174,7 @@ class _ProfilePageViewState extends State<_ProfilePageView> {
         return WuaScaffold(
           title: 'Profile',
           useSafeArea: true,
+          safeAreaBottom: false,
           padding: EdgeInsets.zero,
           scrollable: true,
           systemUiOverlayStyle: SystemUiOverlayStyle(

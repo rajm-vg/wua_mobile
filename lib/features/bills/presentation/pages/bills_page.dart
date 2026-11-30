@@ -68,6 +68,7 @@ class _BillsPageViewState extends State<_BillsPageView> {
       title: l10n.paniPattiBills,
       subtitle: l10n.wuaSubtitle,
       showBackButton: true,
+      safeAreaBottom: false,
       scrollable: false,
       padding: EdgeInsets.zero,
       enableMaxConstraint: true,
