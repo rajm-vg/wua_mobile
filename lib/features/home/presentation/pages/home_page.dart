@@ -13,6 +13,7 @@ import 'package:wua_mobile/features/bills/presentation/bloc/bills_bloc.dart';
 import 'package:wua_mobile/features/bills/presentation/bloc/bills_event.dart';
 import 'package:wua_mobile/features/bills/presentation/bloc/bills_state.dart';
 import 'package:wua_mobile/features/home/presentation/widgets/farmer_services_grid.dart';
+import 'package:wua_mobile/features/home/presentation/widgets/home_dashboard_skeleton.dart';
 import 'package:wua_mobile/features/home/presentation/widgets/home_header.dart';
 import 'package:wua_mobile/features/home/presentation/widgets/next_canal_turn_card.dart';
 import 'package:wua_mobile/features/home/presentation/widgets/pani_patti_bill_card.dart';
@@ -128,6 +129,9 @@ class _HomePageViewState extends State<_HomePageView> {
     }
     return BlocBuilder<BillsBloc, BillsState>(
       builder: (context, state) {
+        if (state is BillsInitial || state is BillsLoading) {
+          return const HomeBillCardSkeleton();
+        }
         if (state is BillsLoaded) {
           final unpaid = state.allBills.where((b) => !b.isPaid).toList();
           if (unpaid.isNotEmpty) {
@@ -155,6 +159,17 @@ class _HomePageViewState extends State<_HomePageView> {
             : null;
         final billsState = hasBills ? context.watch<BillsBloc>().state : null;
 
+        final isWaterLoading =
+            hasWater &&
+            (waterState is WaterUsageInitial ||
+                waterState is WaterUsageLoading);
+        final isBillsLoading =
+            hasBills &&
+            (billsState is BillsInitial || billsState is BillsLoading);
+        if (isWaterLoading || isBillsLoading) {
+          return const HomeMetricsRowSkeleton();
+        }
+
         final quota = waterState is WaterUsageLoaded
             ? waterState.summary.quota
             : null;
@@ -173,6 +188,9 @@ class _HomePageViewState extends State<_HomePageView> {
     }
     return BlocBuilder<PaymentsBloc, PaymentsState>(
       builder: (context, state) {
+        if (state is PaymentsInitial || state is PaymentsLoading) {
+          return const HomeRecentActivitySkeleton();
+        }
         if (state is PaymentsLoaded) {
           if (state.allPayments.isNotEmpty) {
             return RecentActivityCard(payment: state.allPayments.first);

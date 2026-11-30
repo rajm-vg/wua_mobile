@@ -100,14 +100,7 @@ class _BillsPageViewState extends State<_BillsPageView> {
   }
 
   Widget _buildLoadingState(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      children: const [
-        BillCardSkeleton(),
-        BillCardSkeleton(),
-        BillCardSkeleton(),
-      ],
-    );
+    return const BillsPageSkeleton();
   }
 
   Widget _buildErrorState(BuildContext context, String message) {

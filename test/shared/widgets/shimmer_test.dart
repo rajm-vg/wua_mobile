@@ -1,5 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:wua_mobile/core/theme/app_theme.dart';
+import 'package:wua_mobile/features/bills/presentation/widgets/bill_card_skeleton.dart';
+import 'package:wua_mobile/features/home/presentation/widgets/home_dashboard_skeleton.dart';
+import 'package:wua_mobile/features/payments/presentation/widgets/payment_card_skeleton.dart';
+import 'package:wua_mobile/features/profile/presentation/widgets/profile_skeleton.dart';
 import 'package:wua_mobile/shared/widgets/shimmer.dart';
 
 void main() {
@@ -172,6 +177,51 @@ void main() {
 
       expect(find.text('Skeleton View'), findsNothing);
       expect(find.text('Real Content'), findsOneWidget);
+    });
+
+    testWidgets('Nav bar screen skeletons render cleanly without overflow', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(
+            body: SingleChildScrollView(
+              child: Column(
+                children: [
+                  HomeBillCardSkeleton(),
+                  HomeMetricsRowSkeleton(),
+                  HomeRecentActivitySkeleton(),
+                  ProfileHeroSkeleton(),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(HomeBillCardSkeleton), findsOneWidget);
+      expect(find.byType(HomeMetricsRowSkeleton), findsOneWidget);
+      expect(find.byType(HomeRecentActivitySkeleton), findsOneWidget);
+      expect(find.byType(ProfileHeroSkeleton), findsOneWidget);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.darkTheme,
+          home: const Scaffold(body: BillsPageSkeleton()),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(BillsPageSkeleton), findsOneWidget);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const Scaffold(body: PaymentsPageSkeleton()),
+        ),
+      );
+      await tester.pump();
+      expect(find.byType(PaymentsPageSkeleton), findsOneWidget);
     });
   });
 }

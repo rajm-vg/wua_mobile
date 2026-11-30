@@ -110,7 +110,7 @@ class Shimmer extends StatefulWidget {
     required this.child,
     this.baseColor,
     this.highlightColor,
-    this.duration = const Duration(milliseconds: 1500),
+    this.duration = const Duration(milliseconds: 1300),
     this.direction = ShimmerDirection.ltr,
     this.enabled = true,
   });
@@ -121,7 +121,7 @@ class Shimmer extends StatefulWidget {
     required this.child,
     required Color this.baseColor,
     required Color this.highlightColor,
-    this.duration = const Duration(milliseconds: 1500),
+    this.duration = const Duration(milliseconds: 1300),
     this.direction = ShimmerDirection.ltr,
     this.enabled = true,
   });
@@ -221,8 +221,14 @@ class _ShimmerState extends State<Shimmer> with SingleTickerProviderStateMixin {
               return LinearGradient(
                 begin: widget.direction.begin,
                 end: widget.direction.end,
-                colors: [effectiveBase, effectiveHighlight, effectiveBase],
-                stops: const [0.1, 0.5, 0.9],
+                colors: [
+                  effectiveBase,
+                  effectiveBase,
+                  effectiveHighlight,
+                  effectiveBase,
+                  effectiveBase,
+                ],
+                stops: const [0.0, 0.35, 0.5, 0.65, 1.0],
                 transform: _SlidingGradientTransform(
                   slidePercent: _controller.value * 3.0 - 1.5,
                   direction: widget.direction,

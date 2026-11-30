@@ -134,14 +134,7 @@ class _PaymentsPageViewState extends State<_PaymentsPageView> {
   }
 
   Widget _buildLoadingState(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      children: const [
-        PaymentCardSkeleton(),
-        PaymentCardSkeleton(),
-        PaymentCardSkeleton(),
-      ],
-    );
+    return const PaymentsPageSkeleton();
   }
 
   Widget _buildErrorState(BuildContext context, String message) {

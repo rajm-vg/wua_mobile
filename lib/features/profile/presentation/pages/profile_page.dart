@@ -20,6 +20,7 @@ import 'package:wua_mobile/features/profile/presentation/widgets/change_password
 import 'package:wua_mobile/features/profile/presentation/widgets/help_support_bottom_sheet.dart';
 import 'package:wua_mobile/features/profile/presentation/widgets/my_profile_bottom_sheet.dart';
 import 'package:wua_mobile/features/profile/presentation/widgets/profile_menu_item.dart';
+import 'package:wua_mobile/features/profile/presentation/widgets/profile_skeleton.dart';
 import 'package:wua_mobile/shared/widgets/wua_scaffold.dart';
 
 /// Regional WUA Profile & Account management screen.
@@ -186,12 +187,16 @@ class _ProfilePageViewState extends State<_ProfilePageView> {
               const SizedBox(height: 28),
 
               // 1. Avatar Circle & Farmer Details
-              _ProfileHeroAvatar(
-                initials: initials,
-                displayName: displayName,
-                roleLabel: roleLabel,
-                organizationLabel: organizationLabel,
-              ),
+              if (user == null &&
+                  (state is AuthInitial || state is AuthLoading))
+                const ProfileHeroSkeleton()
+              else
+                _ProfileHeroAvatar(
+                  initials: initials,
+                  displayName: displayName,
+                  roleLabel: roleLabel,
+                  organizationLabel: organizationLabel,
+                ),
 
               const SizedBox(height: 24),
 
