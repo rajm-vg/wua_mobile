@@ -129,3 +129,16 @@ class UpdatePaymentAmountEvent extends PaymentCheckoutEvent {
 class RecoverPendingPaymentEvent extends PaymentCheckoutEvent {
   const RecoverPendingPaymentEvent();
 }
+
+class LoadActivePaymentProviderEvent extends PaymentCheckoutEvent {
+  const LoadActivePaymentProviderEvent();
+}
+
+class SelectPaymentProviderEvent extends PaymentCheckoutEvent {
+  const SelectPaymentProviderEvent(this.provider);
+
+  final PaymentGatewayProvider provider;
+
+  @override
+  List<Object?> get props => [provider];
+}

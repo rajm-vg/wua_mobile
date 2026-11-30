@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Displays a modal bottom sheet on the root navigator so it renders above
 /// shell navigation chrome such as `MainShell`'s floating bottom bar.

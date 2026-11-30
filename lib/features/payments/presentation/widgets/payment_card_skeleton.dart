@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wua_mobile/core/theme/spacing.dart';
 import 'package:wua_mobile/shared/widgets/widgets.dart';
 

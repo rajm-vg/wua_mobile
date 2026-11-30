@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Design token: typography scale.
 /// Uses a hierarchy of text styles aligned with Material 3.

@@ -131,8 +131,18 @@ void main() {
             .thenAnswer((_) async => Right(tPayment));
         return buildBloc();
       },
-      act: (bloc) => bloc.add(const ExecutePaymentEvent()),
+      act: (bloc) {
+        bloc.add(
+          const SelectPaymentProviderEvent(PaymentGatewayProvider.easebuzz),
+        );
+        bloc.add(const ExecutePaymentEvent());
+      },
       expect: () => [
+        isA<PaymentCheckoutState>().having(
+          (s) => s.selectedProvider,
+          'provider',
+          PaymentGatewayProvider.easebuzz,
+        ),
         isA<PaymentCheckoutState>()
             .having((s) => s.step, 'step', PaymentCheckoutStep.processing)
             .having((s) => s.processingStage, 'stage', 1),
@@ -177,8 +187,18 @@ void main() {
             )).thenAnswer((_) async => cancelResult);
         return buildBloc();
       },
-      act: (bloc) => bloc.add(const ExecutePaymentEvent()),
+      act: (bloc) {
+        bloc.add(
+          const SelectPaymentProviderEvent(PaymentGatewayProvider.easebuzz),
+        );
+        bloc.add(const ExecutePaymentEvent());
+      },
       expect: () => [
+        isA<PaymentCheckoutState>().having(
+          (s) => s.selectedProvider,
+          'provider',
+          PaymentGatewayProvider.easebuzz,
+        ),
         isA<PaymentCheckoutState>()
             .having((s) => s.step, 'step', PaymentCheckoutStep.processing)
             .having((s) => s.processingStage, 'stage', 1),

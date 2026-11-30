@@ -163,6 +163,33 @@ void main() {
   );
 
   blocTest<PaymentCheckoutBloc, PaymentCheckoutState>(
+    'loads active payment provider and switches provider',
+    build: () {
+      when(() => mockRemoteDataSource.getActivePaymentProvider())
+          .thenAnswer((_) async => 'EASEBUZZ');
+      return buildBloc();
+    },
+    act: (bloc) async {
+      bloc.add(const LoadActivePaymentProviderEvent());
+      await Future<void>.delayed(Duration.zero);
+      bloc.add(
+        const SelectPaymentProviderEvent(PaymentGatewayProvider.razorpay),
+      );
+    },
+    expect: () => [
+      baseState.copyWith(isLoadingProvider: true),
+      baseState.copyWith(
+        selectedProvider: PaymentGatewayProvider.easebuzz,
+        isLoadingProvider: false,
+      ),
+      baseState.copyWith(
+        selectedProvider: PaymentGatewayProvider.razorpay,
+        isLoadingProvider: false,
+      ),
+    ],
+  );
+
+  blocTest<PaymentCheckoutBloc, PaymentCheckoutState>(
     'resets from failure state back to method selection',
     build: buildBloc,
     seed: () => baseState.copyWith(

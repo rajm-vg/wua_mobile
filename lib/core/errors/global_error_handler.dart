@@ -1,8 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:wua_mobile/core/logger/app_logger.dart';
 import 'package:wua_mobile/core/theme/colors.dart';
 
@@ -61,11 +60,7 @@ class GlobalErrorHandler {
     );
 
     // Forward to remote crash telemetry
-    _crashReporter?.call(
-      details.exception,
-      details.stack,
-      fatal: true,
-    );
+    _crashReporter?.call(details.exception, details.stack, fatal: true);
   }
 
   /// Handles uncaught asynchronous errors from the root isolate.
@@ -73,11 +68,7 @@ class GlobalErrorHandler {
     AppLogger.error('Uncaught Asynchronous Exception: $error', error, stack);
 
     // Forward to remote crash telemetry
-    _crashReporter?.call(
-      error,
-      stack,
-      fatal: true,
-    );
+    _crashReporter?.call(error, stack, fatal: true);
 
     // Return true to prevent the error from escalating and crashing the app process
     return true;
@@ -102,10 +93,7 @@ class GlobalErrorHandler {
 /// Polished, user-friendly fallback widget shown when an unhandled build error occurs.
 /// Prevents exposing sensitive internal stack traces or database info to users.
 class GlobalErrorFallbackWidget extends StatelessWidget {
-  const GlobalErrorFallbackWidget({
-    super.key,
-    required this.details,
-  });
+  const GlobalErrorFallbackWidget({super.key, required this.details});
 
   final FlutterErrorDetails details;
 

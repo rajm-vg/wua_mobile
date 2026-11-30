@@ -8,10 +8,34 @@ enum UpiSubMode { apps, vpa, qr }
 
 enum PaymentCheckoutStep { methodSelection, processing, success, failure }
 
+enum PaymentGatewayProvider { razorpay, easebuzz }
+
+extension PaymentGatewayProviderX on PaymentGatewayProvider {
+  String get apiValue =>
+      this == PaymentGatewayProvider.razorpay ? 'RAZORPAY' : 'EASEBUZZ';
+
+  String get displayName =>
+      this == PaymentGatewayProvider.razorpay ? 'Razorpay' : 'Easebuzz';
+
+  String get gatewayLabel => this == PaymentGatewayProvider.razorpay
+      ? 'Razorpay Payment Gateway'
+      : 'Easebuzz Payment Gateway';
+
+  static PaymentGatewayProvider fromApi(String? value) {
+    if (value?.toUpperCase().trim() == 'EASEBUZZ') {
+      return PaymentGatewayProvider.easebuzz;
+    }
+    return PaymentGatewayProvider.razorpay;
+  }
+}
+
 class PaymentCheckoutState extends Equatable {
   const PaymentCheckoutState({
     required this.bill,
     this.step = PaymentCheckoutStep.methodSelection,
+    // Default to Easebuzz while Razorpay UI option is commented out.
+    this.selectedProvider = PaymentGatewayProvider.easebuzz,
+    this.isLoadingProvider = false,
     this.selectedMethod = PaymentMethodType.upi,
     this.upiSubMode = UpiSubMode.apps,
     this.selectedUpiApp = 'Google Pay',
@@ -32,6 +56,8 @@ class PaymentCheckoutState extends Equatable {
 
   final BillEntity bill;
   final PaymentCheckoutStep step;
+  final PaymentGatewayProvider selectedProvider;
+  final bool isLoadingProvider;
   final PaymentMethodType selectedMethod;
   final UpiSubMode upiSubMode;
   final String selectedUpiApp;
@@ -77,12 +103,14 @@ class PaymentCheckoutState extends Equatable {
 
   /// Display string for payment mode
   String get paymentModeDisplay {
-    return 'Easebuzz Gateway';
+    return '${selectedProvider.displayName} Gateway';
   }
 
   PaymentCheckoutState copyWith({
     BillEntity? bill,
     PaymentCheckoutStep? step,
+    PaymentGatewayProvider? selectedProvider,
+    bool? isLoadingProvider,
     PaymentMethodType? selectedMethod,
     UpiSubMode? upiSubMode,
     String? selectedUpiApp,
@@ -105,6 +133,8 @@ class PaymentCheckoutState extends Equatable {
     return PaymentCheckoutState(
       bill: bill ?? this.bill,
       step: step ?? this.step,
+      selectedProvider: selectedProvider ?? this.selectedProvider,
+      isLoadingProvider: isLoadingProvider ?? this.isLoadingProvider,
       selectedMethod: selectedMethod ?? this.selectedMethod,
       upiSubMode: upiSubMode ?? this.upiSubMode,
       selectedUpiApp: selectedUpiApp ?? this.selectedUpiApp,
@@ -132,6 +162,8 @@ class PaymentCheckoutState extends Equatable {
   List<Object?> get props => [
     bill,
     step,
+    selectedProvider,
+    isLoadingProvider,
     selectedMethod,
     upiSubMode,
     selectedUpiApp,

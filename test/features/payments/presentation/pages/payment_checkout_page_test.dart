@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:wua_mobile/core/di/injection_container.dart';
 import 'package:wua_mobile/core/l10n/l10n.dart';
@@ -7,6 +7,7 @@ import 'package:wua_mobile/core/theme/app_theme.dart';
 import 'package:wua_mobile/features/bills/domain/entities/bill_entity.dart';
 import 'package:wua_mobile/features/payments/data/datasources/easebuzz_sdk_service.dart';
 import 'package:wua_mobile/features/payments/data/datasources/payment_remote_datasource.dart';
+import 'package:wua_mobile/features/payments/data/datasources/razorpay_sdk_service.dart';
 import 'package:wua_mobile/features/payments/data/models/easebuzz_order_model.dart';
 import 'package:wua_mobile/features/payments/data/models/easebuzz_verify_model.dart';
 import 'package:wua_mobile/features/payments/domain/usecases/process_payment_usecase.dart';
@@ -19,6 +20,8 @@ class MockPaymentRemoteDataSource extends Mock
 
 class MockEasebuzzSdkService extends Mock implements EasebuzzSdkService {}
 
+class MockRazorpaySdkService extends Mock implements RazorpaySdkService {}
+
 class FakeProcessPaymentParams extends Fake implements ProcessPaymentParams {}
 
 class FakeEasebuzzOrderRequest extends Fake implements EasebuzzOrderRequest {}
@@ -29,6 +32,7 @@ void main() {
   late MockProcessPaymentUseCase mockProcessPaymentUseCase;
   late MockPaymentRemoteDataSource mockRemoteDataSource;
   late MockEasebuzzSdkService mockEasebuzzService;
+  late MockRazorpaySdkService mockRazorpayService;
 
   const tBill = BillEntity(
     id: '105',
@@ -52,6 +56,10 @@ void main() {
     mockProcessPaymentUseCase = MockProcessPaymentUseCase();
     mockRemoteDataSource = MockPaymentRemoteDataSource();
     mockEasebuzzService = MockEasebuzzSdkService();
+    mockRazorpayService = MockRazorpaySdkService();
+
+    when(() => mockRemoteDataSource.getActivePaymentProvider())
+        .thenAnswer((_) async => 'RAZORPAY');
 
     if (sl.isRegistered<ProcessPaymentUseCase>()) {
       sl.unregister<ProcessPaymentUseCase>();
@@ -73,6 +81,13 @@ void main() {
     sl.registerLazySingleton<EasebuzzSdkService>(
       () => mockEasebuzzService,
     );
+
+    if (sl.isRegistered<RazorpaySdkService>()) {
+      sl.unregister<RazorpaySdkService>();
+    }
+    sl.registerLazySingleton<RazorpaySdkService>(
+      () => mockRazorpayService,
+    );
   });
 
   tearDown(() {
@@ -84,6 +99,9 @@ void main() {
     }
     if (sl.isRegistered<EasebuzzSdkService>()) {
       sl.unregister<EasebuzzSdkService>();
+    }
+    if (sl.isRegistered<RazorpaySdkService>()) {
+      sl.unregister<RazorpaySdkService>();
     }
   });
 
@@ -117,14 +135,12 @@ void main() {
         expect(find.text('Rabi Season (2024-25)'), findsOneWidget);
         expect(find.text('₹ 1,240'), findsOneWidget);
         expect(find.text('Payment Amount (Partial / Full)'), findsOneWidget);
+        expect(find.text('Select Payment Gateway'), findsNothing);
         expect(find.text('Pay ₹ 1,240 via Easebuzz'), findsOneWidget);
-        expect(find.text('UPI'), findsNothing);
 
         await tester.tap(find.text('₹ 500'));
         await tester.pumpAndSettle();
         expect(find.text('Pay ₹ 500 via Easebuzz'), findsOneWidget);
-        expect(find.text('Net Banking'), findsNothing);
-        expect(find.text('Cards & KCC'), findsNothing);
       },
     );
 

@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:wua_mobile/core/di/injection_container.dart';
 import 'package:wua_mobile/core/extensions/extensions.dart';
 import 'package:wua_mobile/core/storage/secure_storage_service.dart';
+import 'package:wua_mobile/features/authentication/data/datasources/auth_local_datasource.dart';
 import 'package:wua_mobile/features/bills/domain/entities/bill_entity.dart';
 import 'package:wua_mobile/features/payments/data/datasources/easebuzz_sdk_service.dart';
 import 'package:wua_mobile/features/payments/data/datasources/payment_remote_datasource.dart';
+import 'package:wua_mobile/features/payments/data/datasources/razorpay_sdk_service.dart';
 import 'package:wua_mobile/features/payments/domain/usecases/process_payment_usecase.dart';
 import 'package:wua_mobile/features/payments/presentation/bloc/payment_checkout/payment_checkout_bloc.dart';
 import 'package:wua_mobile/features/payments/presentation/bloc/payment_checkout/payment_checkout_event.dart';
@@ -70,6 +72,12 @@ class PaymentCheckoutPage extends StatelessWidget {
           easebuzzSdkService: sl.isRegistered<EasebuzzSdkService>()
               ? sl<EasebuzzSdkService>()
               : null,
+          razorpaySdkService: sl.isRegistered<RazorpaySdkService>()
+              ? sl<RazorpaySdkService>()
+              : null,
+          authLocalDataSource: sl.isRegistered<AuthLocalDataSource>()
+              ? sl<AuthLocalDataSource>()
+              : null,
           secureStorage: sl.isRegistered<SecureStorageService>()
               ? sl<SecureStorageService>()
               : null,
@@ -78,8 +86,12 @@ class PaymentCheckoutPage extends StatelessWidget {
         );
         if (autoLaunch && hasPayableAmount) {
           bloc.add(const ExecutePaymentEvent());
-        } else if (hasPayableAmount) {
-          bloc.add(const RecoverPendingPaymentEvent());
+        } else {
+          // Razorpay UI is commented out for now; keep Easebuzz active.
+          // bloc.add(const LoadActivePaymentProviderEvent());
+          if (hasPayableAmount) {
+            bloc.add(const RecoverPendingPaymentEvent());
+          }
         }
         return bloc;
       },
@@ -221,7 +233,10 @@ class _PaymentCheckoutPageViewState extends State<_PaymentCheckoutPageView> {
                 const SizedBox(height: AppSpacing.md),
                 _buildPartialPaymentCard(context, state, maxPayable),
                 const SizedBox(height: AppSpacing.md),
-                _buildSecurityCard(context),
+                // Razorpay gateway selector commented out until Razorpay keys are configured.
+                // _buildGatewaySelectorCard(context, state),
+                // const SizedBox(height: AppSpacing.md),
+                _buildSecurityCard(context, state),
                 const SizedBox(height: AppSpacing.lg),
                 ElevatedButton.icon(
                   onPressed: isValidAmount
@@ -243,9 +258,12 @@ class _PaymentCheckoutPageViewState extends State<_PaymentCheckoutPageView> {
                   icon: const Icon(Icons.payment_rounded, size: 20),
                   label: Text(
                     isValidAmount
-                        ? context.l10n.payAmountViaEasebuzz(
-                            _formatCurrency(payableAmount),
-                          )
+                        ? (state.selectedProvider ==
+                                  PaymentGatewayProvider.easebuzz
+                              ? context.l10n.payAmountViaEasebuzz(
+                                  _formatCurrency(payableAmount),
+                                )
+                              : 'Pay ${_formatCurrency(payableAmount)} via Razorpay')
                         : 'Enter Valid Payment Amount',
                     style: context.buttonText.bold.white,
                   ),
@@ -377,8 +395,96 @@ class _PaymentCheckoutPageViewState extends State<_PaymentCheckoutPageView> {
     );
   }
 
-  Widget _buildSecurityCard(BuildContext context) {
+  /*
+  // Razorpay gateway selector commented out until Razorpay API keys are configured.
+  Widget _buildGatewaySelectorCard(
+    BuildContext context,
+    PaymentCheckoutState state,
+  ) {
     final colors = context.colors;
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: colors.cardBackground,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: colors.cardBorder),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.account_balance_wallet_outlined,
+                size: 18,
+                color: AppColors.canalGreen,
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Select Payment Gateway',
+                  style: context.labelSmall.bold.withColor(colors.textPrimary),
+                ),
+              ),
+              if (state.isLoadingProvider)
+                const SizedBox(
+                  width: 14,
+                  height: 14,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _GatewayOptionTile(
+                  key: const Key('gateway_option_razorpay'),
+                  title: 'Razorpay',
+                  subtitle: 'UPI, Cards, Net Banking',
+                  isSelected:
+                      state.selectedProvider == PaymentGatewayProvider.razorpay,
+                  onTap: () {
+                    context.read<PaymentCheckoutBloc>().add(
+                      const SelectPaymentProviderEvent(
+                        PaymentGatewayProvider.razorpay,
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: _GatewayOptionTile(
+                  key: const Key('gateway_option_easebuzz'),
+                  title: 'Easebuzz',
+                  subtitle: 'UPI, Cards, Net Banking',
+                  isSelected:
+                      state.selectedProvider == PaymentGatewayProvider.easebuzz,
+                  onTap: () {
+                    context.read<PaymentCheckoutBloc>().add(
+                      const SelectPaymentProviderEvent(
+                        PaymentGatewayProvider.easebuzz,
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+  */
+
+  Widget _buildSecurityCard(
+    BuildContext context,
+    PaymentCheckoutState state,
+  ) {
+    final colors = context.colors;
+    final providerName = state.selectedProvider.displayName;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
@@ -400,7 +506,7 @@ class _PaymentCheckoutPageViewState extends State<_PaymentCheckoutPageView> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Easebuzz & Cyber Treasury Security',
+                  '$providerName & Cyber Treasury Security',
                   style: context.labelSmall.bold.withColor(colors.textPrimary),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -410,7 +516,7 @@ class _PaymentCheckoutPageViewState extends State<_PaymentCheckoutPageView> {
           const SizedBox(height: 8),
           Text(
             '• Supports full or partial payments via UPI, Cards, and Net Banking.\n'
-            '• Secured by Easebuzz Payment Gateway (RBI Regulated).\n'
+            '• Secured by $providerName Payment Gateway (RBI Regulated).\n'
             '• Instant digital receipt synced with Water User Association accounts.',
             style: context.caption.withSize(11.5),
           ),
@@ -419,3 +525,81 @@ class _PaymentCheckoutPageViewState extends State<_PaymentCheckoutPageView> {
     );
   }
 }
+
+/*
+class _GatewayOptionTile extends StatelessWidget {
+  const _GatewayOptionTile({
+    super.key,
+    required this.title,
+    required this.subtitle,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final String title;
+  final String subtitle;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final borderColor = isSelected ? AppColors.canalGreen : colors.cardBorder;
+    final bgColor = isSelected
+        ? AppColors.canalGreen.withValues(alpha: 0.08)
+        : colors.cardBackground;
+
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: bgColor,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: borderColor,
+            width: isSelected ? 1.6 : 1.0,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  isSelected
+                      ? Icons.radio_button_checked_rounded
+                      : Icons.radio_button_unchecked_rounded,
+                  size: 18,
+                  color: isSelected
+                      ? AppColors.canalGreen
+                      : colors.textSecondary,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    title,
+                    style: context.labelSmall.bold.withColor(
+                      isSelected ? AppColors.canalGreen : colors.textPrimary,
+                    ),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(
+              subtitle,
+              style: context.caption.withSize(11),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+*/

@@ -175,7 +175,7 @@
             "options": {
                 "cwd": "${workspaceFolder}/../wrd_backend"
             },
-            "command": "docker info *> $null; if ($LASTEXITCODE -ne 0) { Write-Host 'Starting Docker Desktop...'; Start-Process 'C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe'; $i = 0; while ($i -lt 30) { Start-Sleep -Seconds 2; docker info *> $null; if ($LASTEXITCODE -eq 0) { break }; $i++ }; if ($LASTEXITCODE -ne 0) { throw 'Docker Desktop did not start in time.' } }; $running = docker ps --filter 'name=^/mysql$' --format '{{.Names}}'; if ($running -ne 'mysql') { Write-Host 'Starting MySQL container...'; docker start mysql }; . .\\use-jdk21.ps1; .\\mvnw.cmd",
+            "command": "docker info *> $null; if ($LASTEXITCODE -ne 0) { Write-Host 'Starting Docker Desktop...'; Start-Process 'C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe'; $i = 0; while ($i -lt 30) { Start-Sleep -Seconds 2; docker info *> $null; if ($LASTEXITCODE -eq 0) { break }; $i++ }; if ($LASTEXITCODE -ne 0) { throw 'Docker Desktop did not start in time.' } }; $running = docker ps --filter 'name=^/mysql$' --format '{{.Names}}'; if ($running -ne 'mysql') { Write-Host 'Starting MySQL container...'; docker start mysql }; if (Test-Path '.\\.env') { Get-Content '.\\.env' | ForEach-Object { if ($_ -match '^\\s*([^#][^=]+?)\\s*=\\s*(.*)$') { [System.Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim(), 'Process') } } }; if (-not $env:JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET) { $env:JHIPSTER_SECURITY_AUTHENTICATION_JWT_BASE64_SECRET = 'bG9jYWwtZGV2LWp3dC1zZWNyZXQta2V5LWZvci13cmQtYmFja2VuZC1kZXYtb25seS0xMjM0NTY3ODkwMTIzNDU2Nzg5MDEyMzQ1Njc4OTA=' }; if (-not $env:FAST2SMS_API_KEY) { $env:FAST2SMS_API_KEY = 'dev-dummy-key' }; if (-not $env:CUSTOM_JASPER_PASSWORD) { $env:CUSTOM_JASPER_PASSWORD = 'dev-dummy-password' }; if (-not $env:WRD_PAYMENT_EASEBUZZ_KEY) { $env:WRD_PAYMENT_EASEBUZZ_KEY = '0TRH2I0OF' }; if (-not $env:WRD_PAYMENT_EASEBUZZ_SALT) { $env:WRD_PAYMENT_EASEBUZZ_SALT = 'GATM13NB8' }; if (-not $env:WRD_PAYMENT_RAZORPAY_KEY_ID) { $env:WRD_PAYMENT_RAZORPAY_KEY_ID = 'rzp_test_dummy' }; if (-not $env:WRD_PAYMENT_RAZORPAY_KEY_SECRET) { $env:WRD_PAYMENT_RAZORPAY_KEY_SECRET = 'rzp_test_secret_dummy' }; if (-not $env:WRD_PAYMENT_RAZORPAY_WEBHOOK_SECRET) { $env:WRD_PAYMENT_RAZORPAY_WEBHOOK_SECRET = 'rzp_webhook_dummy' }; . .\\use-jdk21.ps1; .\\mvnw.cmd",
             "problemMatcher": [],
             "presentation": {
                 "reveal": "always",
@@ -200,6 +200,25 @@
             }
         },
         {
+            "label": "Frontend: Run Dev (ng serve --configuration=dev)",
+            "type": "shell",
+            "isBackground": true,
+            "options": {
+                "cwd": "${workspaceFolder}/../wrd_frontend"
+            },
+            "command": "npx",
+            "args": [
+                "ng",
+                "serve",
+                "--configuration=dev"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            }
+        },
+        {
             "label": "Frontend: Run QA (ng serve --configuration=qa)",
             "type": "shell",
             "isBackground": true,
@@ -216,6 +235,15 @@
                 "reveal": "always",
                 "panel": "dedicated"
             }
+        },
+        {
+            "label": "Full Stack: Run Backend + Angular Web",
+            "dependsOrder": "parallel",
+            "dependsOn": [
+                "Backend: Run (Docker + MySQL + JDK 21 + Spring Boot)",
+                "Frontend: Run (ng serve)"
+            ],
+            "problemMatcher": []
         }
     ]
 }

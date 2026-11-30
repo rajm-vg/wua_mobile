@@ -146,6 +146,9 @@ Future<void> _initPaymentsFeature() async {
   sl.registerLazySingleton<EasebuzzSdkService>(
     EasebuzzSdkServiceImpl.new,
   );
+  sl.registerLazySingleton<RazorpaySdkService>(
+    RazorpaySdkServiceImpl.new,
+  );
   sl.registerLazySingleton<PaymentRemoteDataSource>(
     () => PaymentRemoteDataSourceImpl(apiClient: sl(), authLocalDataSource: sl()),
   );
