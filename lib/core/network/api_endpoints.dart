@@ -191,4 +191,50 @@ class ApiEndpoints {
   static const String notifications = '/notifications';
   static const String markNotificationRead = '/notifications/read';
   static String notificationDetail(String id) => '/notifications/$id';
+
+  // Farmer Farm, Family, Society, Rates, Documents & Reports
+  static String familyDetails({required int memberId}) =>
+      '/api/family-details?memberId.equals=$memberId';
+  static String society(int societyId) => '/api/societies/$societyId';
+  static String societyExecutiveBody({required int societyId}) =>
+      '/api/society-exe-bodies?iSocietyId.equals=$societyId&size=100';
+  static String societyBankDetails({required int societyId}) =>
+      '/api/bank-details?societyId.equals=$societyId&size=50';
+  static String rateMasters({required int societyId, String? fiscalYear}) {
+    final yearFilter = fiscalYear != null
+        ? '&sFiscalYear.equals=$fiscalYear'
+        : '';
+    return '/api/rate-masters?iSocietyId.equals=$societyId$yearFilter&size=200';
+  }
+
+  static String seasonMasters({required int societyId}) =>
+      '/api/season-masters?iSocietyId.equals=$societyId&size=100';
+  static String documents({int? refTableId, int? societyId}) {
+    final params = <String>[
+      if (refTableId != null) 'refTableId.equals=$refTableId',
+      if (societyId != null) 'societyId.equals=$societyId',
+      'size=100',
+      'sort=id,desc',
+    ];
+    return '/api/documents?${params.join('&')}';
+  }
+
+  static const String uploadDocument = '/api/documents/documents-upload';
+  static String downloadDocumentByUuid(String fileUuid) =>
+      '/api/documents/documents-download/$fileUuid';
+  static String downloadReportByName({
+    required String name,
+    required int societyId,
+    required String fiscalYear,
+    String format = 'pdf',
+  }) =>
+      '/api/reports/download-by-name?format=$format&name=$name&society_id=$societyId&fiscal_year=$fiscalYear';
+  static String downloadReportByLedger({
+    required String name,
+    required int societyId,
+    required String fiscalYear,
+    required int accountId,
+    String format = 'pdf',
+  }) =>
+      '/api/reports/download-by-ledger?format=$format&name=$name&society_id=$societyId&fiscal_year=$fiscalYear&account_id=$accountId';
 }

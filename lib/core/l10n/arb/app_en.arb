@@ -420,5 +420,124 @@
         "type": "int"
       }
     }
-  }
+  },
+  "myFarmAndLand": "My Farm & Land",
+  "accountLedger": "Account Ledger",
+  "waterRateCard": "Water Rate Card",
+  "wuaDirectory": "WUA Directory",
+  "wuaDirectoryAndBank": "WUA Directory & Bank",
+  "documentsAndKyc": "Documents & KYC",
+  "ledgerShort": "Ledger",
+  "waterRatesShort": "Water Rates",
+  "directoryShort": "Directory",
+  "documentsShort": "Documents",
+  "waterRatesComingSoon": "Water Rates — Coming soon!",
+  "documentsComingSoon": "Documents & KYC — Coming soon!",
+  "plotRecordsAndFamily": "Plot Records & Family Nominees",
+  "surveyNo": "Survey No",
+  "totalArea": "Total Area",
+  "acresUnit": "Acres",
+  "primaryCrop": "Primary Crop",
+  "irrigation": "Irrigation",
+  "waterSource": "Water Source",
+  "villageLabel": "Village",
+  "landAndSurveyPlots": "Land & Survey Plots ({count})",
+  "@landAndSurveyPlots": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noPlotRecordsFound": "No individual plot records found.",
+  "familyAndNominees": "Family & Nominees ({count})",
+  "@familyAndNominees": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noFamilyRecordsAvailable": "No family member records available.",
+  "surveyGatLabel": "Survey / Gat: {surveyNo}",
+  "@surveyGatLabel": {
+    "placeholders": {
+      "surveyNo": { "type": "String" }
+    }
+  },
+  "familyMemberFallback": "Family Member",
+  "billsAndReceiptsStatement": "Bills & Receipts Statement",
+  "exportShareStatement": "Export / Share Statement",
+  "totalBilled": "Total Billed",
+  "totalPaid": "Total Paid",
+  "transactionsCount": "Transactions ({count})",
+  "@transactionsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noBillingOrPaymentEntries": "No billing or payment entries yet.",
+  "billEntryTitle": "Bill {billNumber}",
+  "@billEntryTitle": {
+    "placeholders": {
+      "billNumber": { "type": "String" }
+    }
+  },
+  "receiptEntryTitle": "Receipt {receiptNumber}",
+  "@receiptEntryTitle": {
+    "placeholders": {
+      "receiptNumber": { "type": "String" }
+    }
+  },
+  "seasonalCropTariff": "Seasonal Crop & Rotation Tariff",
+  "activeIrrigationSeasons": "Active Irrigation Seasons",
+  "cropWaterTariff": "Crop Water Tariff ({count})",
+  "@cropWaterTariff": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noWaterTariffPublished": "No Water Tariff Published Yet",
+  "noWaterTariffPublishedDesc": "Your WUA society has not published seasonal crop water rates yet. Rates will appear here once updated.",
+  "noRatesForSeason": "No Rates for {season}",
+  "@noRatesForSeason": {
+    "placeholders": {
+      "season": { "type": "String" }
+    }
+  },
+  "noRatesForSeasonDesc": "No crop water tariff entries were found for this season.",
+  "showAllSeasons": "Show All Seasons",
+  "refreshRates": "Refresh Rates",
+  "billDueLabel": "Bill Due: {date}",
+  "@billDueLabel": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "schedulePending": "Schedule pending",
+  "societyBankOfficeBearers": "Society, Bank & Office Bearers",
+  "officialWuaBankAccounts": "Official WUA Bank Accounts ({count})",
+  "@officialWuaBankAccounts": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noBankAccountsListed": "No official WUA bank account records listed.",
+  "executiveBodyCount": "Executive Body ({count})",
+  "@executiveBodyCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "noExecutiveMembersListed": "No executive committee members listed.",
+  "committeeMemberFallback": "Committee Member",
+  "regNoLabel": "Reg. No: {regNo}",
+  "@regNoLabel": {
+    "placeholders": {
+      "regNo": { "type": "String" }
+    }
+  },
+  "copyAccountNumber": "Copy Account Number",
+  "copyPhone": "Copy Phone",
+  "kycAndLandRecords": "7/12 Extract & Farmer Records",
+  "uploadDocument": "Upload Document",
+  "uploading": "Uploading...",
+  "noDocumentsUploadedYet": "No KYC or land documents uploaded yet.",
+  "downloadAndShare": "Download & Share"
 }

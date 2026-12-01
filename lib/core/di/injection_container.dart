@@ -14,6 +14,7 @@ import 'package:wua_mobile/core/storage/secure_storage_service.dart';
 // Feature imports — uncomment as features are implemented.
 import 'package:wua_mobile/features/authentication/authentication.dart';
 import 'package:wua_mobile/features/bills/bills.dart';
+import 'package:wua_mobile/features/farmer_services/data/datasources/farmer_services_remote_datasource.dart';
 import 'package:wua_mobile/features/notifications/notifications.dart';
 import 'package:wua_mobile/features/payments/payments.dart';
 import 'package:wua_mobile/features/water_usage/water_usage.dart';
@@ -77,6 +78,11 @@ Future<void> initDependencies() async {
 
   // ─── Feature: Water Usage ──────────────────────────────────
   await _initWaterUsageFeature();
+
+  // ─── Feature: Farmer Services ──────────────────────────────
+  sl.registerLazySingleton<FarmerServicesRemoteDataSource>(
+    () => FarmerServicesRemoteDataSourceImpl(apiClient: sl()),
+  );
 
   AppLogger.info('Dependencies initialized ✓');
 }

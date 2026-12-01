@@ -6,6 +6,7 @@ import 'package:wua_mobile/core/di/injection_container.dart';
 import 'package:wua_mobile/core/extensions/extensions.dart';
 import 'package:wua_mobile/features/bills/domain/entities/bill_entity.dart';
 import 'package:wua_mobile/features/bills/presentation/widgets/bill_receipt_sheet.dart';
+import 'package:wua_mobile/features/farmer_services/data/services/pdf_share_helper.dart';
 import 'package:wua_mobile/features/payments/domain/entities/payment_entity.dart';
 import 'package:wua_mobile/features/payments/presentation/bloc/payments_bloc.dart';
 import 'package:wua_mobile/features/payments/presentation/bloc/payments_event.dart';
@@ -101,8 +102,9 @@ class _PaymentDetailPageView extends StatelessWidget {
                       ].join('\n');
                       Clipboard.setData(ClipboardData(text: summary));
                       HapticFeedback.selectionClick();
-                      context.showSuccessSnackBar(
-                        'Receipt summary copied to clipboard',
+                      PdfShareHelper.shareText(
+                        text: summary,
+                        subject: 'Payment Receipt ${payment.paymentNumber}',
                       );
                     },
                   ),

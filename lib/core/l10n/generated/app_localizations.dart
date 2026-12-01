@@ -1623,6 +1623,360 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Showing {filtered} of {total}'**
   String showingCountOfTotal(int filtered, int total);
+
+  /// No description provided for @myFarmAndLand.
+  ///
+  /// In en, this message translates to:
+  /// **'My Farm & Land'**
+  String get myFarmAndLand;
+
+  /// No description provided for @accountLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Ledger'**
+  String get accountLedger;
+
+  /// No description provided for @waterRateCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Rate Card'**
+  String get waterRateCard;
+
+  /// No description provided for @wuaDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'WUA Directory'**
+  String get wuaDirectory;
+
+  /// No description provided for @wuaDirectoryAndBank.
+  ///
+  /// In en, this message translates to:
+  /// **'WUA Directory & Bank'**
+  String get wuaDirectoryAndBank;
+
+  /// No description provided for @documentsAndKyc.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents & KYC'**
+  String get documentsAndKyc;
+
+  /// No description provided for @ledgerShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Ledger'**
+  String get ledgerShort;
+
+  /// No description provided for @waterRatesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Rates'**
+  String get waterRatesShort;
+
+  /// No description provided for @directoryShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Directory'**
+  String get directoryShort;
+
+  /// No description provided for @documentsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents'**
+  String get documentsShort;
+
+  /// No description provided for @waterRatesComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Rates — Coming soon!'**
+  String get waterRatesComingSoon;
+
+  /// No description provided for @documentsComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents & KYC — Coming soon!'**
+  String get documentsComingSoon;
+
+  /// No description provided for @plotRecordsAndFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Plot Records & Family Nominees'**
+  String get plotRecordsAndFamily;
+
+  /// No description provided for @surveyNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Survey No'**
+  String get surveyNo;
+
+  /// No description provided for @totalArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Area'**
+  String get totalArea;
+
+  /// No description provided for @acresUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Acres'**
+  String get acresUnit;
+
+  /// No description provided for @primaryCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary Crop'**
+  String get primaryCrop;
+
+  /// No description provided for @irrigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Irrigation'**
+  String get irrigation;
+
+  /// No description provided for @waterSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Source'**
+  String get waterSource;
+
+  /// No description provided for @villageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Village'**
+  String get villageLabel;
+
+  /// No description provided for @landAndSurveyPlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Land & Survey Plots ({count})'**
+  String landAndSurveyPlots(int count);
+
+  /// No description provided for @noPlotRecordsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No individual plot records found.'**
+  String get noPlotRecordsFound;
+
+  /// No description provided for @familyAndNominees.
+  ///
+  /// In en, this message translates to:
+  /// **'Family & Nominees ({count})'**
+  String familyAndNominees(int count);
+
+  /// No description provided for @noFamilyRecordsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No family member records available.'**
+  String get noFamilyRecordsAvailable;
+
+  /// No description provided for @surveyGatLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Survey / Gat: {surveyNo}'**
+  String surveyGatLabel(String surveyNo);
+
+  /// No description provided for @familyMemberFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Member'**
+  String get familyMemberFallback;
+
+  /// No description provided for @billsAndReceiptsStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills & Receipts Statement'**
+  String get billsAndReceiptsStatement;
+
+  /// No description provided for @exportShareStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Export / Share Statement'**
+  String get exportShareStatement;
+
+  /// No description provided for @totalBilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Billed'**
+  String get totalBilled;
+
+  /// No description provided for @totalPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Paid'**
+  String get totalPaid;
+
+  /// No description provided for @transactionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions ({count})'**
+  String transactionsCount(int count);
+
+  /// No description provided for @noBillingOrPaymentEntries.
+  ///
+  /// In en, this message translates to:
+  /// **'No billing or payment entries yet.'**
+  String get noBillingOrPaymentEntries;
+
+  /// No description provided for @billEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill {billNumber}'**
+  String billEntryTitle(String billNumber);
+
+  /// No description provided for @receiptEntryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt {receiptNumber}'**
+  String receiptEntryTitle(String receiptNumber);
+
+  /// No description provided for @seasonalCropTariff.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal Crop & Rotation Tariff'**
+  String get seasonalCropTariff;
+
+  /// No description provided for @activeIrrigationSeasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Irrigation Seasons'**
+  String get activeIrrigationSeasons;
+
+  /// No description provided for @cropWaterTariff.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Water Tariff ({count})'**
+  String cropWaterTariff(int count);
+
+  /// No description provided for @noWaterTariffPublished.
+  ///
+  /// In en, this message translates to:
+  /// **'No Water Tariff Published Yet'**
+  String get noWaterTariffPublished;
+
+  /// No description provided for @noWaterTariffPublishedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your WUA society has not published seasonal crop water rates yet. Rates will appear here once updated.'**
+  String get noWaterTariffPublishedDesc;
+
+  /// No description provided for @noRatesForSeason.
+  ///
+  /// In en, this message translates to:
+  /// **'No Rates for {season}'**
+  String noRatesForSeason(String season);
+
+  /// No description provided for @noRatesForSeasonDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'No crop water tariff entries were found for this season.'**
+  String get noRatesForSeasonDesc;
+
+  /// No description provided for @showAllSeasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Show All Seasons'**
+  String get showAllSeasons;
+
+  /// No description provided for @refreshRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Rates'**
+  String get refreshRates;
+
+  /// No description provided for @billDueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill Due: {date}'**
+  String billDueLabel(String date);
+
+  /// No description provided for @schedulePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule pending'**
+  String get schedulePending;
+
+  /// No description provided for @societyBankOfficeBearers.
+  ///
+  /// In en, this message translates to:
+  /// **'Society, Bank & Office Bearers'**
+  String get societyBankOfficeBearers;
+
+  /// No description provided for @officialWuaBankAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Official WUA Bank Accounts ({count})'**
+  String officialWuaBankAccounts(int count);
+
+  /// No description provided for @noBankAccountsListed.
+  ///
+  /// In en, this message translates to:
+  /// **'No official WUA bank account records listed.'**
+  String get noBankAccountsListed;
+
+  /// No description provided for @executiveBodyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Executive Body ({count})'**
+  String executiveBodyCount(int count);
+
+  /// No description provided for @noExecutiveMembersListed.
+  ///
+  /// In en, this message translates to:
+  /// **'No executive committee members listed.'**
+  String get noExecutiveMembersListed;
+
+  /// No description provided for @committeeMemberFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Committee Member'**
+  String get committeeMemberFallback;
+
+  /// No description provided for @regNoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reg. No: {regNo}'**
+  String regNoLabel(String regNo);
+
+  /// No description provided for @copyAccountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Account Number'**
+  String get copyAccountNumber;
+
+  /// No description provided for @copyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Phone'**
+  String get copyPhone;
+
+  /// No description provided for @kycAndLandRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'7/12 Extract & Farmer Records'**
+  String get kycAndLandRecords;
+
+  /// No description provided for @uploadDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Document'**
+  String get uploadDocument;
+
+  /// No description provided for @uploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading...'**
+  String get uploading;
+
+  /// No description provided for @noDocumentsUploadedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No KYC or land documents uploaded yet.'**
+  String get noDocumentsUploadedYet;
+
+  /// No description provided for @downloadAndShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Download & Share'**
+  String get downloadAndShare;
 }
 
 class _AppLocalizationsDelegate

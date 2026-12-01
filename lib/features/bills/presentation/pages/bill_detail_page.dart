@@ -10,6 +10,7 @@ import 'package:wua_mobile/features/bills/presentation/bloc/bills_bloc.dart';
 import 'package:wua_mobile/features/bills/presentation/bloc/bills_event.dart';
 import 'package:wua_mobile/features/bills/presentation/bloc/bills_state.dart';
 import 'package:wua_mobile/features/bills/presentation/widgets/bill_receipt_sheet.dart';
+import 'package:wua_mobile/features/farmer_services/data/services/pdf_share_helper.dart';
 import 'package:wua_mobile/shared/widgets/wua_scaffold.dart';
 
 /// Detailed view for a specific WUA Pani Patti Bill.
@@ -89,8 +90,19 @@ class _BillDetailPageView extends StatelessWidget {
                     tooltip: l10n.shareBill,
                     icon: const Icon(Icons.share_rounded),
                     onPressed: () {
-                      context.showInfoSnackBar(
-                        l10n.sharingBillNotice(activeBill!.billNumber),
+                      final bill = activeBill!;
+                      final summary = [
+                        'WRD Pani Patti Bill',
+                        'Bill No: ${bill.billNumber}',
+                        'Season: ${bill.season} (${bill.cropType})',
+                        'Total: ${_formatCurrency(bill.totalAmount)}',
+                        'Outstanding: ${_formatCurrency(bill.outstandingAmount)}',
+                        if (bill.wuaSocietyName != null)
+                          'Society: ${bill.wuaSocietyName}',
+                      ].join('\n');
+                      PdfShareHelper.shareText(
+                        text: summary,
+                        subject: 'Water Bill ${bill.billNumber}',
                       );
                     },
                   ),

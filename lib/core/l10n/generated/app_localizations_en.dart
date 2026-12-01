@@ -819,4 +819,209 @@ class AppLocalizationsEn extends AppLocalizations {
   String showingCountOfTotal(int filtered, int total) {
     return 'Showing $filtered of $total';
   }
+
+  @override
+  String get myFarmAndLand => 'My Farm & Land';
+
+  @override
+  String get accountLedger => 'Account Ledger';
+
+  @override
+  String get waterRateCard => 'Water Rate Card';
+
+  @override
+  String get wuaDirectory => 'WUA Directory';
+
+  @override
+  String get wuaDirectoryAndBank => 'WUA Directory & Bank';
+
+  @override
+  String get documentsAndKyc => 'Documents & KYC';
+
+  @override
+  String get ledgerShort => 'Ledger';
+
+  @override
+  String get waterRatesShort => 'Water Rates';
+
+  @override
+  String get directoryShort => 'Directory';
+
+  @override
+  String get documentsShort => 'Documents';
+
+  @override
+  String get waterRatesComingSoon => 'Water Rates — Coming soon!';
+
+  @override
+  String get documentsComingSoon => 'Documents & KYC — Coming soon!';
+
+  @override
+  String get plotRecordsAndFamily => 'Plot Records & Family Nominees';
+
+  @override
+  String get surveyNo => 'Survey No';
+
+  @override
+  String get totalArea => 'Total Area';
+
+  @override
+  String get acresUnit => 'Acres';
+
+  @override
+  String get primaryCrop => 'Primary Crop';
+
+  @override
+  String get irrigation => 'Irrigation';
+
+  @override
+  String get waterSource => 'Water Source';
+
+  @override
+  String get villageLabel => 'Village';
+
+  @override
+  String landAndSurveyPlots(int count) {
+    return 'Land & Survey Plots ($count)';
+  }
+
+  @override
+  String get noPlotRecordsFound => 'No individual plot records found.';
+
+  @override
+  String familyAndNominees(int count) {
+    return 'Family & Nominees ($count)';
+  }
+
+  @override
+  String get noFamilyRecordsAvailable => 'No family member records available.';
+
+  @override
+  String surveyGatLabel(String surveyNo) {
+    return 'Survey / Gat: $surveyNo';
+  }
+
+  @override
+  String get familyMemberFallback => 'Family Member';
+
+  @override
+  String get billsAndReceiptsStatement => 'Bills & Receipts Statement';
+
+  @override
+  String get exportShareStatement => 'Export / Share Statement';
+
+  @override
+  String get totalBilled => 'Total Billed';
+
+  @override
+  String get totalPaid => 'Total Paid';
+
+  @override
+  String transactionsCount(int count) {
+    return 'Transactions ($count)';
+  }
+
+  @override
+  String get noBillingOrPaymentEntries => 'No billing or payment entries yet.';
+
+  @override
+  String billEntryTitle(String billNumber) {
+    return 'Bill $billNumber';
+  }
+
+  @override
+  String receiptEntryTitle(String receiptNumber) {
+    return 'Receipt $receiptNumber';
+  }
+
+  @override
+  String get seasonalCropTariff => 'Seasonal Crop & Rotation Tariff';
+
+  @override
+  String get activeIrrigationSeasons => 'Active Irrigation Seasons';
+
+  @override
+  String cropWaterTariff(int count) {
+    return 'Crop Water Tariff ($count)';
+  }
+
+  @override
+  String get noWaterTariffPublished => 'No Water Tariff Published Yet';
+
+  @override
+  String get noWaterTariffPublishedDesc =>
+      'Your WUA society has not published seasonal crop water rates yet. Rates will appear here once updated.';
+
+  @override
+  String noRatesForSeason(String season) {
+    return 'No Rates for $season';
+  }
+
+  @override
+  String get noRatesForSeasonDesc =>
+      'No crop water tariff entries were found for this season.';
+
+  @override
+  String get showAllSeasons => 'Show All Seasons';
+
+  @override
+  String get refreshRates => 'Refresh Rates';
+
+  @override
+  String billDueLabel(String date) {
+    return 'Bill Due: $date';
+  }
+
+  @override
+  String get schedulePending => 'Schedule pending';
+
+  @override
+  String get societyBankOfficeBearers => 'Society, Bank & Office Bearers';
+
+  @override
+  String officialWuaBankAccounts(int count) {
+    return 'Official WUA Bank Accounts ($count)';
+  }
+
+  @override
+  String get noBankAccountsListed =>
+      'No official WUA bank account records listed.';
+
+  @override
+  String executiveBodyCount(int count) {
+    return 'Executive Body ($count)';
+  }
+
+  @override
+  String get noExecutiveMembersListed =>
+      'No executive committee members listed.';
+
+  @override
+  String get committeeMemberFallback => 'Committee Member';
+
+  @override
+  String regNoLabel(String regNo) {
+    return 'Reg. No: $regNo';
+  }
+
+  @override
+  String get copyAccountNumber => 'Copy Account Number';
+
+  @override
+  String get copyPhone => 'Copy Phone';
+
+  @override
+  String get kycAndLandRecords => '7/12 Extract & Farmer Records';
+
+  @override
+  String get uploadDocument => 'Upload Document';
+
+  @override
+  String get uploading => 'Uploading...';
+
+  @override
+  String get noDocumentsUploadedYet => 'No KYC or land documents uploaded yet.';
+
+  @override
+  String get downloadAndShare => 'Download & Share';
 }

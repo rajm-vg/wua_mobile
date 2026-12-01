@@ -229,6 +229,44 @@ class _ProfilePageViewState extends State<_ProfilePageView> {
                               MyProfileBottomSheet.show(context, user: user),
                         ),
 
+                        // My Farm & Land
+                        ProfileMenuItem(
+                          icon: Icons.agriculture_rounded,
+                          title: context.l10n.myFarmAndLand,
+                          onTap: () => context.push('/${RouteNames.myFarm}'),
+                        ),
+
+                        // Account Ledger
+                        ProfileMenuItem(
+                          icon: Icons.account_balance_wallet_outlined,
+                          title: context.l10n.accountLedger,
+                          onTap: () => context.push('/${RouteNames.ledger}'),
+                        ),
+
+                        // Water Rate Card
+                        ProfileMenuItem(
+                          icon: Icons.water_drop_outlined,
+                          title: context.l10n.waterRateCard,
+                          onTap: () =>
+                              context.push('/${RouteNames.waterRates}'),
+                        ),
+
+                        // WUA Directory
+                        ProfileMenuItem(
+                          icon: Icons.groups_outlined,
+                          title: context.l10n.wuaDirectoryAndBank,
+                          onTap: () =>
+                              context.push('/${RouteNames.wuaDirectory}'),
+                        ),
+
+                        // Documents & KYC
+                        ProfileMenuItem(
+                          icon: Icons.folder_shared_outlined,
+                          title: context.l10n.documentsAndKyc,
+                          onTap: () =>
+                              context.push('/${RouteNames.documents}'),
+                        ),
+
                         // Change Password
                         ProfileMenuItem(
                           icon: Icons.lock_outline_rounded,

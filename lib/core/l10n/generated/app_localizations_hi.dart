@@ -820,4 +820,213 @@ class AppLocalizationsHi extends AppLocalizations {
   String showingCountOfTotal(int filtered, int total) {
     return '$total में से $filtered दिखा रहा है';
   }
+
+  @override
+  String get myFarmAndLand => 'मेरा खेत और भूमि';
+
+  @override
+  String get accountLedger => 'खाता बही (लेजर)';
+
+  @override
+  String get waterRateCard => 'पानी दर कार्ड';
+
+  @override
+  String get wuaDirectory => 'WUA निर्देशिका';
+
+  @override
+  String get wuaDirectoryAndBank => 'WUA निर्देशिका और बैंक';
+
+  @override
+  String get documentsAndKyc => 'दस्तावेज़ और KYC';
+
+  @override
+  String get ledgerShort => 'खाता बही';
+
+  @override
+  String get waterRatesShort => 'पानी दरें';
+
+  @override
+  String get directoryShort => 'निर्देशिका';
+
+  @override
+  String get documentsShort => 'दस्तावेज़';
+
+  @override
+  String get waterRatesComingSoon => 'पानी दरें — जल्द आ रहा है!';
+
+  @override
+  String get documentsComingSoon => 'दस्तावेज़ और KYC — जल्द आ रहा है!';
+
+  @override
+  String get plotRecordsAndFamily => 'भूखंड विवरण और परिवार के सदस्य';
+
+  @override
+  String get surveyNo => 'सर्वे नं.';
+
+  @override
+  String get totalArea => 'कुल क्षेत्रफल';
+
+  @override
+  String get acresUnit => 'एकड़';
+
+  @override
+  String get primaryCrop => 'मुख्य फसल';
+
+  @override
+  String get irrigation => 'सिंचाई';
+
+  @override
+  String get waterSource => 'जल स्रोत';
+
+  @override
+  String get villageLabel => 'गाँव';
+
+  @override
+  String landAndSurveyPlots(int count) {
+    return 'भूमि और सर्वे भूखंड ($count)';
+  }
+
+  @override
+  String get noPlotRecordsFound => 'कोई अलग भूखंड विवरण नहीं मिला।';
+
+  @override
+  String familyAndNominees(int count) {
+    return 'परिवार और नामांकित ($count)';
+  }
+
+  @override
+  String get noFamilyRecordsAvailable =>
+      'परिवार के सदस्यों का विवरण उपलब्ध नहीं है।';
+
+  @override
+  String surveyGatLabel(String surveyNo) {
+    return 'सर्वे / गट: $surveyNo';
+  }
+
+  @override
+  String get familyMemberFallback => 'परिवार का सदस्य';
+
+  @override
+  String get billsAndReceiptsStatement => 'बिल और रसीद विवरण';
+
+  @override
+  String get exportShareStatement => 'विवरण निर्यात / साझा करें';
+
+  @override
+  String get totalBilled => 'कुल बिल राशि';
+
+  @override
+  String get totalPaid => 'कुल भुगतान';
+
+  @override
+  String transactionsCount(int count) {
+    return 'लेन-देन ($count)';
+  }
+
+  @override
+  String get noBillingOrPaymentEntries =>
+      'अभी तक कोई बिल या भुगतान प्रविष्टि नहीं है।';
+
+  @override
+  String billEntryTitle(String billNumber) {
+    return 'बिल $billNumber';
+  }
+
+  @override
+  String receiptEntryTitle(String receiptNumber) {
+    return 'रसीद $receiptNumber';
+  }
+
+  @override
+  String get seasonalCropTariff => 'मौसमी फसल और रोटेशन दरें';
+
+  @override
+  String get activeIrrigationSeasons => 'सक्रिय सिंचाई सीज़न';
+
+  @override
+  String cropWaterTariff(int count) {
+    return 'फसल पानी दर ($count)';
+  }
+
+  @override
+  String get noWaterTariffPublished =>
+      'अभी तक पानी की दरें प्रकाशित नहीं हुई हैं';
+
+  @override
+  String get noWaterTariffPublishedDesc =>
+      'आपकी WUA समिति ने अभी तक मौसमी फसल पानी दरें प्रकाशित नहीं की हैं। अपडेट होने पर दरें यहाँ दिखाई देंगी।';
+
+  @override
+  String noRatesForSeason(String season) {
+    return '$season के लिए कोई दर नहीं';
+  }
+
+  @override
+  String get noRatesForSeasonDesc =>
+      'इस सीज़न के लिए कोई फसल पानी दर प्रविष्टि नहीं मिली।';
+
+  @override
+  String get showAllSeasons => 'सभी सीज़न देखें';
+
+  @override
+  String get refreshRates => 'दरें रीफ़्रेश करें';
+
+  @override
+  String billDueLabel(String date) {
+    return 'बिल देय तिथि: $date';
+  }
+
+  @override
+  String get schedulePending => 'समय-सारणी लंबित';
+
+  @override
+  String get societyBankOfficeBearers => 'समिति, बैंक और पदाधिकारी';
+
+  @override
+  String officialWuaBankAccounts(int count) {
+    return 'आधिकारिक WUA बैंक खाते ($count)';
+  }
+
+  @override
+  String get noBankAccountsListed =>
+      'कोई आधिकारिक WUA बैंक खाता सूचीबद्ध नहीं है।';
+
+  @override
+  String executiveBodyCount(int count) {
+    return 'कार्यकारिणी समिति ($count)';
+  }
+
+  @override
+  String get noExecutiveMembersListed =>
+      'कोई कार्यकारिणी सदस्य सूचीबद्ध नहीं है।';
+
+  @override
+  String get committeeMemberFallback => 'समिति सदस्य';
+
+  @override
+  String regNoLabel(String regNo) {
+    return 'पंजी. क्र.: $regNo';
+  }
+
+  @override
+  String get copyAccountNumber => 'खाता संख्या कॉपी करें';
+
+  @override
+  String get copyPhone => 'फ़ोन कॉपी करें';
+
+  @override
+  String get kycAndLandRecords => '7/12 उतारा और किसान दस्तावेज़';
+
+  @override
+  String get uploadDocument => 'दस्तावेज़ अपलोड करें';
+
+  @override
+  String get uploading => 'अपलोड हो रहा है...';
+
+  @override
+  String get noDocumentsUploadedYet =>
+      'अभी तक कोई KYC या भूमि दस्तावेज़ अपलोड नहीं हुआ है।';
+
+  @override
+  String get downloadAndShare => 'डाउनलोड और साझा करें';
 }

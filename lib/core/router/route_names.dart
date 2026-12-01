@@ -37,4 +37,11 @@ class RouteNames {
   // ─── Water Usage ────────────────────────────────────────────
   static const String waterUsage = 'water-usage';
   static const String waterUsageDetail = 'water-usage-detail';
+
+  // ─── Farmer Services ────────────────────────────────────────
+  static const String myFarm = 'my-farm';
+  static const String ledger = 'ledger';
+  static const String waterRates = 'water-rates';
+  static const String wuaDirectory = 'wua-directory';
+  static const String documents = 'documents';
 }

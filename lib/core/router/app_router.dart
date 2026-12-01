@@ -5,6 +5,11 @@ import 'package:wua_mobile/core/router/route_names.dart';
 import 'package:wua_mobile/core/storage/secure_storage_service.dart';
 import 'package:wua_mobile/features/authentication/authentication.dart';
 import 'package:wua_mobile/features/bills/bills.dart';
+import 'package:wua_mobile/features/farmer_services/presentation/pages/farmer_documents_page.dart';
+import 'package:wua_mobile/features/farmer_services/presentation/pages/farmer_ledger_page.dart';
+import 'package:wua_mobile/features/farmer_services/presentation/pages/my_farm_page.dart';
+import 'package:wua_mobile/features/farmer_services/presentation/pages/water_rates_page.dart';
+import 'package:wua_mobile/features/farmer_services/presentation/pages/wua_directory_page.dart';
 import 'package:wua_mobile/features/home/home.dart';
 import 'package:wua_mobile/features/notifications/notifications.dart';
 import 'package:wua_mobile/features/payments/payments.dart';
@@ -166,6 +171,33 @@ class AppRouter {
                 path: 'water-usage',
                 name: RouteNames.waterUsage,
                 builder: (context, state) => const WaterUsagePage(),
+              ),
+
+              // Farmer Services
+              GoRoute(
+                path: 'my-farm',
+                name: RouteNames.myFarm,
+                builder: (context, state) => const MyFarmPage(),
+              ),
+              GoRoute(
+                path: 'ledger',
+                name: RouteNames.ledger,
+                builder: (context, state) => const FarmerLedgerPage(),
+              ),
+              GoRoute(
+                path: 'water-rates',
+                name: RouteNames.waterRates,
+                builder: (context, state) => const WaterRatesPage(),
+              ),
+              GoRoute(
+                path: 'wua-directory',
+                name: RouteNames.wuaDirectory,
+                builder: (context, state) => const WuaDirectoryPage(),
+              ),
+              GoRoute(
+                path: 'documents',
+                name: RouteNames.documents,
+                builder: (context, state) => const FarmerDocumentsPage(),
               ),
             ],
           ),
